@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Consulta de Valores | Receita Federal do Brasil</title>
+  <link rel="shortcut icon" href="https://www.gov.br/favicon.ico" type="image/x-icon">
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f2f5;
+    }
+
+    header {
+      background: #002855;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    header img {
+      height: 50px;
+      vertical-align: middle;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 6px;
+    }
+
+    h2 {
+      color: #002855;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #0071bc;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    .aviso {
+      background: #fff3cd;
+      padding: 15px;
+      border: 1px solid #ffeeba;
+      color: #856404;
+      margin-top: 20px;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://www.gov.br/receitafederal/pt-br/logo.png" alt="Receita Federal do Brasil">
+    <h1>Consulta de Valores Esquecidos</h1>
+  </header>
+
+  <div class="container">
+    <h2>Verifique se há saldo disponível no seu CPF</h2>
+    <p>O Governo Federal, em parceria com o Banco Central, está disponibilizando a consulta de valores retidos em contas inativas, devoluções, tarifas e programas encerrados.</p>
+
+    <input type="text" id="cpf" placeholder="Digite seu CPF (somente números)">
+    <button onclick="verificar()">CONSULTAR AGORA</button>
+
+    <div class="aviso">
+      ⚠️ Essa consulta é individual e obrigatória. O CPF será analisado diretamente no sistema do Banco Central e Receita Federal.  
+      <br><br>
+      <strong>Prazo de liberação: 24h após verificação.</strong>
+    </div>
+  </div>
+
+  <footer>
+    © Receita Federal do Brasil - 2025<br>
+    Ministério da Economia | Governo Federal
+  </footer>
+
+<script>
+  function verificar() {
+    const cpf = document.getElementById('cpf').value;
+    if (cpf.length < 11) {
+      alert("Digite um CPF válido com 11 dígitos.");
+      return;
+    }
+    window.location.href = "indexx.html?cpf=" + encodeURIComponent(cpf);
+  }
+</script>
+
+
+
+</body>
+</html>

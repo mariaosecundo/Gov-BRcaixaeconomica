@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultado da Consulta | Receita Federal</title>
+  <link rel="shortcut icon" href="https://www.gov.br/favicon.ico" type="image/x-icon">
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #002855;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .valor {
+      font-size: 32px;
+      color: green;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .cpf-box {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .info {
+      font-size: 14px;
+      color: #555;
+      background: #e9ecef;
+      padding: 15px;
+      border-radius: 4px;
+    }
+
+    .botao {
+      margin-top: 25px;
+      display: inline-block;
+      background: #0071bc;
+      color: white;
+      padding: 15px 25px;
+      font-size: 18px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .botao:hover {
+      background: #005fa3;
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Resultado da Consulta</h1>
+  </header>
+
+  <div class="container">
+    <h2>Saldo Encontrado com Sucesso</h2>
+
+    <div class="cpf-box">
+      CPF consultado: <strong id="cpfExibido">---</strong>
+    </div>
+
+    <p>Foi localizado um valor disponível no seu nome:</p>
+    <div class="valor">R$ <span id="valorAchado">2.837,21</span></div>
+
+    <div class="info">
+      Para receber esse valor via Pix, confirme sua identidade no sistema e efetue a liberação com uma taxa única de validação cadastral no valor de <strong>R$ 6,85</strong>.
+      <br><br>
+      Após a confirmação, o Pix será enviado em até <strong>24h úteis</strong> diretamente para sua chave principal.
+    </div>
+
+    <a class="botao" href="https://www.mercadopago.com.br/checkout/v1/payment/redirect/733894ff-b7fa-4ada-b400-30e4b43512a9/review/?source=link&preference-id=1936872437-bb1ef042-759f-42dd-85a4-9b277301181c&router-request-id=d40d2d11-0cdc-4380-a7b8-aefb4266c438&p=e49a5bf21666e330afaca1ac8fb2b553" target="_blank">Confirmar Liberação via Pix</a>
+  </div>
+
+  <footer>
+    ©️ Receita Federal do Brasil - 2025<br>
+    Sistema de Consulta Unificada de Valores (SCUV)
+  </footer>
+
+  <script>
+    // Pegando o CPF da URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const cpf = urlParams.get('cpf');
+
+    if (cpf) {
+      document.getElementById("cpfExibido").innerText = cpf;
+    }
+
+    // Valor aleatório pra parecer dinâmico
+    const valor = (Math.random() * (4979 - 843) + 843).toFixed(2);
+    document.getElementById("valorAchado").innerText = valor.replace(".", ",");
+  </script>
+
+</body>
+</html>
